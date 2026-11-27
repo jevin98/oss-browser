@@ -204,6 +204,9 @@ module.exports = {
 
   //settings
   "settings.maxUploadNum": "最大上传任务数",
+  "settings.maxUploadNum.msg": "支持 1–100 的整数；大量小文件可先尝试 20–50，并根据上传速度调整。",
+  "settings.uploadFileNameHash": "上传文件名添加 hash",
+  "settings.uploadFileNameHash.msg": "默认开启，在文件名末尾添加 6 位 hash；关闭后保留原文件名，仅对新建上传批次生效",
   "settings.maxDownloadNum": "最大下载任务数",
   "settings.WhetherShowThumbnail": "是否显示图片缩略",
   "settings.WhetherShowThumbnail.msg":

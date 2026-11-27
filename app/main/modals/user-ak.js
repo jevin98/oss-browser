@@ -1,4 +1,3 @@
-
 angular.module('web').controller('userAKCtrl', [
   '$scope',
   '$rootScope',
@@ -64,18 +63,6 @@ angular.module('web').controller('userAKCtrl', [
               $scope.isLoading = false;
             }
         );
-      });
-    }
-
-    function showRemove(item) {
-      Dialog.confirm(title, message, function(b) {
-        if (!b) { return; }
-
-        ramSvs
-            .deleteAccessKey(user.UserName, item.AccessKeyId)
-            .then(function() {
-              refresh();
-            });
       });
     }
 

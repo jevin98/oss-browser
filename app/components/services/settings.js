@@ -19,10 +19,21 @@ angular.module('web').factory('settingsSvs', [
       },
       maxUploadJobCount: {
         get: function() {
-          return parseInt(localStorage.getItem('maxUploadJobCount') || 3);
+          var value = Number(localStorage.getItem('maxUploadJobCount'));
+          return value >= 1 && value <= 100 && Math.floor(value) == value ? value : 3;
         },
         set: function(v) {
+          if (!(v >= 1 && v <= 100 && Math.floor(v) == v)) { return; }
           return localStorage.setItem('maxUploadJobCount', v);
+        }
+      },
+
+      uploadFileNameHash: {
+        get: function() {
+          return localStorage.getItem('uploadFileNameHash') === '0' ? 0 : 1;
+        },
+        set: function(v) {
+          return localStorage.setItem('uploadFileNameHash', v);
         }
       },
 

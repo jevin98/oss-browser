@@ -223,6 +223,9 @@ module.exports = {
 
   // settings
   "settings.maxUploadNum": "Upload tasks concurrent number",
+  "settings.maxUploadNum.msg": "Enter an integer from 1 to 100. For many small files, try 20–50 and adjust based on upload speed.",
+  "settings.uploadFileNameHash": "Add hash to upload filenames",
+  "settings.uploadFileNameHash.msg": "Enabled by default: append a 6-character hash. Disable to keep original filenames. Applies to new upload batches only",
   "settings.maxDownloadNum": "Download tasks concurrent number",
   "settings.WhetherShowThumbnail": "Whether to show the image thumbnail",
   "settings.WhetherShowThumbnail.msg":

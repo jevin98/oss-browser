@@ -42,7 +42,7 @@ echo 打包完成！
 echo ========================================
 echo.
 echo 可执行文件位置: build\oss-browser-win32-x64\oss-browser.exe
-echo 压缩包位置: releases\1.19.0\oss-browser-win32-x64.zip
+echo 压缩包位置: releases\1.20.0\oss-browser-win32-x64.zip
 echo.
 pause
 

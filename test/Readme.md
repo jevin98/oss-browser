@@ -1,5 +1,9 @@
 # test
 
+## 上传设置回归检查
+
+运行 `node tools/test-upload-settings.js`，无需安装依赖或配置 OSS 账号。检查 hash 开关持久化、文件和目录命名、批次设置一致性、恢复任务路径以及 100 个并发任务的调度。此检查使用模拟上传任务，不测量真实网络吞吐量。
+
 ## 使用到的测试框架
 
 [spectron](https://github.com/electron/spectron#application-api)

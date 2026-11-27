@@ -187,6 +187,8 @@ angular.module('web').factory('ossUploadManager', [
      */
     function createUploadJobs(filePaths, bucketInfo, jobsAddingFn) {
       stopCreatingFlag = false;
+      // 同一批任务使用相同的命名规则，设置变更从下一批上传生效。
+      var uploadFileNameHash = settingsSvs.uploadFileNameHash.get();
       // console.log('--------uploadFilesHandler:',  filePaths, bucketInfo);
 
       var authInfo = AuthInfo.get();
@@ -294,9 +296,11 @@ angular.module('web').factory('ossUploadManager', [
             }
           });
         } else {
-          // 文件 - 为文件名添加hash值
-          var fileNameWithHash = addHashToFileName(fileName);
-          var filePathWithHash = filePath.replace(fileName, fileNameWithHash);
+          // 只修改最后的文件名，避免替换同名的上级目录。
+          var uploadKey = filePath;
+          if (uploadFileNameHash) {
+            uploadKey = filePath.substring(0, filePath.length - fileName.length) + addHashToFileName(fileName);
+          }
 
           var job = createJob(authInfo, {
             region: bucketInfo.region,
@@ -306,7 +310,7 @@ angular.module('web').factory('ossUploadManager', [
             },
             to: {
               bucket: bucketInfo.bucket,
-              key: filePathWithHash // OSS上的文件名带hash
+              key: uploadKey
             }
           });
 

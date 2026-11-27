@@ -30,6 +30,7 @@ angular.module('web').controller('settingsCtrl', [
       set: {
         autoUpgrade: settingsSvs.autoUpgrade.get(),
         maxUploadJobCount: settingsSvs.maxUploadJobCount.get(),
+        uploadFileNameHash: settingsSvs.uploadFileNameHash.get(),
         maxDownloadJobCount: settingsSvs.maxDownloadJobCount.get(),
         showImageSnapshot: settingsSvs.showImageSnapshot.get(),
         historiesLength: settingsSvs.historiesLength.get(),

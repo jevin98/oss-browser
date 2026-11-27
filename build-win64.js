@@ -49,7 +49,7 @@ try {
   execSync(
     `node node_modules/electron-packager/cli.js ./dist ${NAME} ` +
     `--asar --asar-unpack *.node --overwrite --out=build ` +
-    `--version ${ELECTRON_VERSION} --app-version ${VERSION} ` +
+    `--version ${ELECTRON_VERSION} --app-version ${VERSION} --build-version ${VERSION} ` +
     `--platform=win32 --arch=x64 --icon=${CUSTOM}/icon.ico`,
     {
       env: env,

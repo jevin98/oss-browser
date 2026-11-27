@@ -186,31 +186,26 @@ gulp.task("copy-index", function () {
     .pipe(gulp.dest(DIST));
 });
 
-gulp.task("gen-package", ["copy-index"], function () {
-  return gulp.src(["./package.json"]).on("end", function (cb) {
-    var info = require("./package");
+gulp.task("gen-package", ["copy-index"], function (done) {
+  var info = JSON.parse(fs.readFileSync("./package.json", "utf8"));
 
-    delete info.devDependencies;
-    info.scripts = {
-      start: "electron .",
-    };
-    info.main = "main.js";
+  delete info.devDependencies;
+  info.scripts = {
+    start: "electron .",
+  };
+  info.main = "main.js";
 
-    // var custom = {};
-    // try{ custom = require('./custom') }catch(e){}
-    // if(custom.appId){
-    //   info.name= custom.appId;
-    //   info.version = custom.version;
-    // }
-
-    try {
-      fs.statSync(DIST);
-    } catch (e) {
-      fs.mkdirSync(DIST);
-    }
-    fs.writeFileSync(DIST + "/package.json", JSON.stringify(info, " ", 2));
-    // eslint-disable-next-line no-undef
-    exec("cd dist && yarn install --prod && yarn autoclean --force", cb);
+  try {
+    fs.statSync(DIST);
+  } catch (e) {
+    fs.mkdirSync(DIST);
+  }
+  fs.writeFileSync(DIST + "/package.json", JSON.stringify(info, null, 2));
+  // Build with the host Node.js; the packaged Electron still provides Node 8.2.1.
+  // Preserve resolutions, including protobufjs 7.x for that runtime.
+  // eslint-disable-next-line no-undef
+  exec("cd dist && yarn install --prod --ignore-engines && yarn autoclean --force", function (code) {
+    done(code ? new Error("Production dependency installation failed (exit " + code + ")") : null);
   });
 });
 

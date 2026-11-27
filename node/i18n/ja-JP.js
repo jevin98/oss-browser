@@ -211,6 +211,9 @@ module.exports = {
 
   //settings
   "settings.maxUploadNum": "アップロード並列タスク数",
+  "settings.maxUploadNum.msg": "1～100 の整数を指定してください。小さいファイルが多い場合は 20～50 から試し、転送速度に応じて調整してください。",
+  "settings.uploadFileNameHash": "アップロード名に hash を追加",
+  "settings.uploadFileNameHash.msg": "初期設定は有効で、ファイル名に6桁の hash を追加します。無効にすると元の名前を保持します。新しいアップロードバッチにのみ適用されます",
   "settings.maxDownloadNum": "ダウンロード並列タスク数",
   "settings.WhetherShowThumbnail": "画像をサムネイル表示",
   "settings.WhetherShowThumbnail.msg":
